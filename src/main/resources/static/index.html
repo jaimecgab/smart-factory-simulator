@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#07110f">
+    <title>SmartFactory Control</title>
+    <link rel="stylesheet" href="/css/dashboard.css">
+</head>
+<body>
+<div class="shell">
+    <header class="topbar">
+        <div class="brand">
+            <div class="brand-mark" aria-hidden="true">
+                <span></span><span></span><span></span>
+            </div>
+            <div>
+                <p class="eyebrow">AUTOMATION SYSTEM / CELL 01</p>
+                <h1>SMART<span>FACTORY</span></h1>
+            </div>
+        </div>
+        <div class="system-clock">
+            <span id="date">--</span>
+            <strong id="clock">--:--:--</strong>
+        </div>
+    </header>
+
+    <main>
+        <section class="control-strip panel">
+            <div class="status-block">
+                <p class="label">FACTORY STATUS</p>
+                <div class="status-value">
+                    <span id="statusLight" class="status-light stopped"></span>
+                    <strong id="factoryStatus">STOPPED</strong>
+                </div>
+                <span id="uptime" class="subtle">Uptime 00:00:00</span>
+            </div>
+            <div class="controls" aria-label="Factory controls">
+                <button id="startButton" class="button primary" data-action="start">
+                    <span class="button-icon play"></span> START FACTORY
+                </button>
+                <button id="stopButton" class="button" data-action="stop">
+                    <span class="button-icon square"></span> STOP
+                </button>
+                <button id="failureButton" class="button danger" data-action="failure">
+                    <span class="button-icon bolt">!</span> INJECT FAILURE
+                </button>
+                <button id="resetButton" class="button quiet" data-action="reset">RESET</button>
+            </div>
+            <div class="connection"><span></span> LIVE TELEMETRY</div>
+        </section>
+
+        <section class="metrics-grid" aria-label="Production metrics">
+            <article class="metric panel">
+                <p class="label">TOTAL PARTS</p>
+                <strong id="totalParts">0</strong>
+                <span class="metric-foot">COMPLETED OUTPUT</span>
+            </article>
+            <article class="metric panel good">
+                <p class="label">GOOD PARTS</p>
+                <strong id="goodParts">0</strong>
+                <span class="metric-foot" id="quality">100% QUALITY</span>
+            </article>
+            <article class="metric panel rejected">
+                <p class="label">REJECTED</p>
+                <strong id="rejectedParts">0</strong>
+                <span class="metric-foot">INSPECTION FAILS</span>
+            </article>
+            <article class="metric panel rate">
+                <p class="label">PRODUCTION RATE</p>
+                <strong><span id="productionRate">0.0</span><small> / MIN</small></strong>
+                <span class="metric-foot">OEE <b id="oee">0%</b></span>
+            </article>
+        </section>
+
+        <section class="workspace">
+            <article class="line-panel panel">
+                <div class="panel-heading">
+                    <div>
+                        <p class="eyebrow">LIVE PROCESS MAP</p>
+                        <h2>Production Line</h2>
+                    </div>
+                    <div id="wipCount" class="wip">WIP 0</div>
+                </div>
+                <div id="machineLine" class="machine-line" aria-live="polite"></div>
+            </article>
+
+            <aside class="robot-panel panel">
+                <div class="panel-heading">
+                    <div>
+                        <p class="eyebrow">ROBOT ASSET</p>
+                        <h2 id="robotName">Industrial Robot</h2>
+                    </div>
+                    <span id="robotState" class="state-tag stopped">STOPPED</span>
+                </div>
+                <div class="robot-visual" aria-hidden="true">
+                    <div class="robot-grid"></div>
+                    <div class="arm">
+                        <span class="arm-base"></span>
+                        <span class="arm-lower"></span>
+                        <span class="arm-joint"></span>
+                        <span class="arm-upper"></span>
+                        <span class="arm-claw"></span>
+                    </div>
+                </div>
+                <div class="robot-stats">
+                    <div><span>CYCLES</span><strong id="robotCycles">0</strong></div>
+                    <div><span>RUN TIME</span><strong id="robotRuntime">00:00:00</strong></div>
+                    <div><span>CURRENT LOAD</span><strong id="robotPart">IDLE</strong></div>
+                    <div><span>FAULTS</span><strong id="robotFailures">0</strong></div>
+                </div>
+            </aside>
+        </section>
+
+        <section class="event-panel panel">
+            <div class="panel-heading">
+                <div>
+                    <p class="eyebrow">SYSTEM MESSAGES</p>
+                    <h2>Event Log</h2>
+                </div>
+                <span class="event-count" id="eventCount">0 EVENTS</span>
+            </div>
+            <div class="event-header"><span>TIME</span><span>LEVEL</span><span>SOURCE</span><span>MESSAGE</span></div>
+            <div id="eventLog" class="event-log" aria-live="polite">
+                <div class="empty-state">No events recorded. Start the factory to begin.</div>
+            </div>
+        </section>
+    </main>
+    <footer>SMARTFACTORY SIMULATOR <span>v1.0</span><b>H2 PERSISTENCE / 1 SEC TICK</b></footer>
+</div>
+<div id="toast" class="toast" role="alert"></div>
+<script src="/js/dashboard.js"></script>
+</body>
+</html>
